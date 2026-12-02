@@ -1,0 +1,2 @@
+import {configured,correctCode,json,setCookie,sameOrigin,fail} from './_shared.mjs';
+export default function handler(req,res){res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return fail(res,405,'Use POST.');if(!sameOrigin(req))return fail(res,403,'Origin rejected.');if(!configured())return fail(res,503,'Developer access is not configured.');try{if(!correctCode(json(req)?.code))return fail(res,401,'Invalid code.');setCookie(res,req);res.status(200).json({ok:true});}catch{return fail(res,400,'Invalid request.')}}
